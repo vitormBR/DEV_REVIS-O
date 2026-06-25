@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Editar Estudante</title>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h1>Editar Estudante</h1>
+
+<form action="/estudantes?_method=PUT" method="POST">
+
+
+  <input type="hidden" name="id" value="{{estudante.id}}">
+
+  <div>
+    <label>Nome:</label>
+    <input type="text" name="nome" value="{{estudante.nome}}" required>
+  </div>
+
+  <div>
+    <label>Idade:</label>
+    <input type="number" name="idade" value="{{estudante.idade}}" required>
+  </div>
+
+  <button type="submit">Atualizar</button>
+
+</form>
+
+<br>
+
+<a href="/">Voltar</a>
+
+</body>
+</html>

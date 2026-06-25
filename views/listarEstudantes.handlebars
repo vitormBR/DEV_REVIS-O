@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Listar Estudantes</title>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h1>Lista de Estudantes</h1>
+
+<a href="/estudantes/create">Cadastrar Estudante</a>
+
+<br><br>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Nome</th>
+    <th>Idade</th>
+    <th>Ações</th>
+  </tr>
+
+  {{#each estudantes}}
+  <tr>
+    <td>{{this.id}}</td>
+    <td>{{this.Nome}}</td>
+    <td>{{this.Idade}}</td>
+    <td>
+
+      <form action="/estudantes/{{this.id}}/edit?_method=GET" method="post">
+      <button type="submit">Editar</button>
+      </form>
+
+      <form action="/estudante/{{this.id}}?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit">Excluir</button>
+      </form>
+
+    </td>
+  </tr>
+  {{/each}}
+
+</table>
+
+</body>
+</html>
